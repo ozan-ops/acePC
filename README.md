@@ -15,9 +15,9 @@ print-scan color barcode dataset.
 - **`acepc.py`** — core acePC implementation: center-crop tile-color
   estimation, LAB clustering, Hungarian centroid-to-palette matching,
   dynamically-regularized Ridge CCM fitting, and CCM inversion.
-- **`enhancement.py`** — the 9 evaluated methods (Standard + 7 baselines
+- **`enhancement.py`** — the 8 evaluated methods (Standard + 7 baselines
   + acePC), the single source of truth for method names and functions.
-- **`run_versions.py`** — the main evaluation engine: runs all 9 methods
+- **`run_versions.py`** — the main evaluation engine: runs all 8 methods
   across print-scan cycles and synthetic shift levels, computing
   classification accuracy, SNR/PSNR/MSE, pixel-level and tile-level
   Delta E, per-color accuracy, confusion matrices, and CCM diagnostics.
@@ -25,6 +25,13 @@ print-scan color barcode dataset.
   Ridge regularization strength.
 - **`verify_nonnegativity_ablation.py`** — empirical verification of the
   CCM non-negativity constraint's effect on accuracy and fit quality.
+- **`mixed_effects_validation.py`** — repeated-measures robustness check
+  (empirical intraclass correlation + a mixed-effects model with a
+  per-barcode random intercept) confirming that the method comparisons
+  reported in the paper are unchanged once the repeated-measures
+  structure of the dataset (each barcode measured under every method,
+  scan, and shift combination) is accounted for. Reads
+  `full_results_combined.parquet`.
 
 ## Methods evaluated
 
@@ -33,10 +40,9 @@ print-scan color barcode dataset.
 | Standard | No enhancement, raw scan |
 | **acePC** | Proposed: blind palette-constrained CCM estimation |
 | GHE_PC | Per-channel global histogram equalization |
-| GHE_gray | Grayscale-based global histogram equalization |
 | GHE_y | YCrCb luma-channel histogram equalization |
 | CLAHE | Contrast-limited adaptive histogram equalization (Lab space) |
-| Gamma | Gamma correction (γ=1.5) |
+| Gamma | Gamma correction (γ=1.25) |
 | UniformHSV | Fixed HSV saturation/value gain |
 | GrayWorld | Gray-world white balance |
 
@@ -73,6 +79,17 @@ This keeps every method on equal footing and additionally captures
 intra-tile effects (e.g. boundary color bleeding) that tile-mean
 comparisons wash out.
 
+## Statistical validation data
+
+`full_results_combined.parquet` (960,960 rows) is the per-observation
+result table underlying the paper's statistical validation (Section
+5.7): 10,010 barcodes × 8 methods × 3 scan cycles × 4 shift levels. Each
+row corresponds to one (barcode, method, scan, shift) combination and
+includes label accuracy plus the classical and CCM-diagnostic metrics
+described above. It is consumed by `mixed_effects_validation.py` and is
+provided so the repeated-measures robustness check can be reproduced
+independently of the full evaluation pipeline.
+
 ## Requirements
 
 ```
@@ -81,6 +98,10 @@ opencv-python
 scikit-learn
 scipy
 pandas
+Pillow
+joblib
+matplotlib
+statsmodels
 ```
 
 ## Data
