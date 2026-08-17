@@ -1,4 +1,4 @@
-# acePC — Adaptive Color Enhancement via Palette-Constrained CCM Estimation
+# acePC — Blind Color Calibration for Palette-Constrained Imaging Systems
 
 Blind, palette-constrained color correction for print-scan degraded
 color barcodes. acePC estimates a 3×3 color-correction matrix (CCM) and
