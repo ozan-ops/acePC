@@ -10,6 +10,11 @@ This repository contains the core evaluation code used to test acePC
 against seven classical enhancement baselines on a large-scale
 print-scan color barcode dataset.
 
+Reference implementation and full experimental pipeline for:
+
+> R. T. Sirmen, O. Cömert, M. Demirtaş,
+> **"Blind Color Calibration for Palette-Constrained Imaging Systems: Application to Color Barcode Classification."** *(under review)*
+
 ## What's in this repo
 
 - **`acepc.py`** — core acePC implementation: center-crop tile-color
@@ -125,8 +130,14 @@ in total.
 
 If you use this code, please cite:
 
-> Adaptive Color Enhancement via Palette-Constrained CCM Estimation for
-> Robust Color Classification, 2026.
+```bibtex
+@article{sirmen_acepc,
+  title   = {Blind Color Calibration for Palette-Constrained Imaging Systems:
+             Application to Color Barcode Classification},
+  author  = {Sirmen, Refik Tanju and C{\"o}mert, Ozan and Demirta{\c{s}}, Muhammed},
+  note    = {under review}
+}
+```
 
 ## License
 
