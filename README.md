@@ -130,14 +130,7 @@ in total.
 
 If you use this code, please cite:
 
-```bibtex
-@article{sirmen_acepc,
-  title   = {Blind Color Calibration for Palette-Constrained Imaging Systems:
-             Application to Color Barcode Classification},
-  author  = {Sirmen, Refik Tanju and C{\"o}mert, Ozan and Demirta{\c{s}}, Muhammed},
-  note    = {under review}
-}
-```
+> Sirmen, R. T., Cömert, O., & Demirtaş, M. (2026). *Blind Color Calibration for Palette-Constrained Imaging Systems: Application to Color Barcode Classification*. (Under review).
 
 ## License
 
