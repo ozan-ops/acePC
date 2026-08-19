@@ -5,8 +5,8 @@ acePC (Adaptive Color Enhancement via Palette-Constrained CCM Estimation)
 core implementation.
 
 Blind palette-constrained CCM estimation for print-scan color barcode
-correction. See: "Adaptive Color Enhancement via Palette-Constrained CCM
-Estimation for Robust Color Classification".
+correction. See: "Blind Color Calibration for Palette-Constrained Imaging
+Systems: Application to Color Barcode Classification".
 """
 
 import numpy as np
